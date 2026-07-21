@@ -89,24 +89,32 @@
   .rows{position:relative;display:flex;flex-direction:column;gap:22px;z-index:1;}
   .row{display:flex;justify-content:space-evenly;align-items:flex-start;gap:6px;}
 
-  .slot{background:transparent;border:none;color:var(--chalk);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;width:66px;padding:2px;}
+  .slot{background:transparent;border:none;color:var(--chalk);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:68px;padding:2px;}
   .slot:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:10px;}
+  
+  /* CAMISETA MINIMALISTA - CONTENEDOR */
   .badge{
-    width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    position:relative;font-family:var(--font-display);font-size:1.05rem;color:var(--ink);
-    background:linear-gradient(145deg,var(--gold-2),var(--gold));
-    border:2px solid rgba(255,255,255,.55);
-    box-shadow:0 6px 14px -4px rgba(0,0,0,.55);
+    width:56px;height:54px;display:flex;align-items:center;justify-content:center;
+    position:relative;
   }
-  .badge.empty{
-    background:rgba(255,255,255,.05);color:var(--chalk);border:2px dashed rgba(243,239,224,.35);
-    font-size:1.3rem;box-shadow:none;
+  .jersey-svg{
+    position:absolute;inset:0;width:100%;height:100%;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.55));
+  }
+  .jersey-num{
+    position:relative;z-index:2;
+    font-family:var(--font-display);font-size:1.15rem;font-weight:400;line-height:1;
+    margin-top:4px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25);
   }
   .badge .flag{
-    position:absolute;top:-4px;right:-6px;width:19px;height:19px;border-radius:50%;
-    background:var(--ink-2);border:1px solid rgba(255,255,255,.5);
+    position:absolute;top:-4px;right:-2px;width:19px;height:19px;border-radius:50%;
+    background:var(--ink-2);border:1px solid rgba(255,255,255,.8);
     display:flex;align-items:center;justify-content:center;font-size:.66rem;
+    z-index:10;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
   }
+  
   .slot-label{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.03em;color:var(--muted);text-transform:uppercase;text-align:center;line-height:1.2;}
   .slot-label.filled{font-family:var(--font-body);font-weight:800;color:var(--chalk);font-size:.66rem;text-transform:none;}
 
@@ -134,11 +142,14 @@
   .player-card.selected{border-color:var(--sky);background:rgba(72,199,216,.14);}
   .player-card.disabled{opacity:.32;cursor:not-allowed;}
   .mini-badge{
-    width:40px;height:40px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-family:var(--font-display);font-size:.85rem;color:var(--ink);
-    background:linear-gradient(145deg,var(--gold-2),var(--gold));position:relative;
+    width:46px;height:44px;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;
   }
-  .mini-badge .flag{position:absolute;top:-3px;right:-5px;width:16px;height:16px;border-radius:50%;background:var(--ink-2);border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:.58rem;}
+  .mini-badge .jersey-num{font-size:1rem;margin-top:3px;}
+  .mini-badge .flag{
+    position:absolute;top:-2px;right:-2px;width:16px;height:16px;border-radius:50%;
+    background:var(--ink-2);border:1px solid rgba(255,255,255,.8);
+    display:flex;align-items:center;justify-content:center;font-size:.58rem;z-index:10;
+  }
   .card-info{flex:1;min-width:0;}
   .card-info .name{font-weight:800;font-size:.9rem;color:var(--chalk);}
   .card-info .meta{font-family:var(--font-mono);font-size:.64rem;color:var(--muted);letter-spacing:.02em;text-transform:uppercase;margin-top:2px;}
@@ -153,40 +164,19 @@
   #exportSection h2{font-family:var(--font-display);font-weight:400;font-size:1.7rem;margin:0 0 4px;}
   #exportSection .sub{margin:0 auto 16px;text-align:center;}
 
-  /* TARJETA EXPORTABLE (Con estructura de fondo compatible con html2canvas) */
+  /* TARJETA EXPORTABLE */
   #exportCard{
     width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto;border-radius:22px;overflow:hidden;position:relative;
-    background-color: #0b4630; /* Color base infalible */
+    background-color: #0b4630;
     box-shadow:0 30px 60px -20px rgba(0,0,0,.7);
     border:1px solid rgba(255,255,255,.15);
     display:flex;flex-direction:column;justify-content:space-between;padding:22px 14px 16px;
   }
   
-  /* Capas de césped y líneas internas de la tarjeta */
-  #exportCard .card-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background-color: #0b4630;
-    pointer-events: none;
-  }
-  #exportCard .card-turf-stripes {
-    position: absolute;
-    inset: 0;
-    background-image: linear-gradient(0deg, #0b4630 50%, #0f5a3d 50%);
-    background-size: 100% 60px;
-  }
-  #exportCard .card-turf-glow {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 0%, rgba(227,178,60,.25) 0%, rgba(0,0,0,0) 65%);
-  }
-  #exportCard .card-pitch-lines {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.8;
-  }
+  #exportCard .card-bg {position:absolute;inset:0;z-index:0;background-color:#0b4630;pointer-events:none;}
+  #exportCard .card-turf-stripes {position:absolute;inset:0;background-image:linear-gradient(0deg, #0b4630 50%, #0f5a3d 50%);background-size:100% 60px;}
+  #exportCard .card-turf-glow {position:absolute;inset:0;background:radial-gradient(circle at 50% 0%, rgba(227,178,60,.25) 0%, rgba(0,0,0,0) 65%);}
+  #exportCard .card-pitch-lines {position:absolute;inset:0;pointer-events:none;opacity:0.8;}
   #exportCard .card-pitch-lines .halfway {position:absolute;left:8%;right:8%;top:50%;height:1px;background:var(--line);}
   #exportCard .card-pitch-lines .circle {position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;transform:translate(-50%,-50%);}
   #exportCard .card-pitch-lines .box {position:absolute;left:22%;right:22%;height:15%;border:1px solid var(--line);border-top:none;}
@@ -200,25 +190,24 @@
   
   /* CREADO POR ADRIANMESEJO - TARJETA DE EXPORTACIÓN */
   #exportCard .card-author{
-    font-family:var(--font-mono);
-    font-size:0.75rem;
-    color:var(--sky);
-    letter-spacing:.04em;
-    margin-bottom:4px;
-    text-transform:lowercase;
-    font-weight:700;
+    font-family:var(--font-mono);font-size:0.75rem;color:var(--sky);letter-spacing:.04em;margin-bottom:4px;text-transform:lowercase;font-weight:700;
   }
   
   #exportCard .card-formation{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);letter-spacing:.08em;}
   #exportCard .card-rows{position:relative;z-index:1;display:flex;flex-direction:column;gap:11px;flex:1;justify-content:center;}
   #exportCard .card-row{display:flex;justify-content:space-evenly;align-items:flex-start;}
-  #exportCard .card-slot{display:flex;flex-direction:column;align-items:center;gap:3px;width:56px;}
+  #exportCard .card-slot{display:flex;flex-direction:column;align-items:center;gap:2px;width:58px;}
+  
   #exportCard .card-badge{
-    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-family:var(--font-display);font-size:.68rem;color:var(--ink);
-    background:linear-gradient(145deg,var(--gold-2),var(--gold));border:1.5px solid rgba(255,255,255,.55);position:relative;
+    width:44px;height:42px;position:relative;display:flex;align-items:center;justify-content:center;
   }
-  #exportCard .card-badge .flag{position:absolute;top:-3px;right:-4px;width:13px;height:13px;border-radius:50%;background:var(--ink-2);border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:.42rem;}
+  #exportCard .card-badge .jersey-num{font-size:0.95rem;margin-top:3px;}
+  #exportCard .card-badge .flag{
+    position:absolute;top:-3px;right:-3px;width:15px;height:15px;border-radius:50%;
+    background:var(--ink-2);border:1px solid rgba(255,255,255,.8);
+    display:flex;align-items:center;justify-content:center;font-size:.48rem;z-index:10;
+  }
+  
   #exportCard .card-name{font-family:var(--font-body);font-weight:800;font-size:.5rem;color:var(--chalk);text-align:center;line-height:1.1;}
   #exportCard .card-footer{position:relative;z-index:1;text-align:center;border-top:1px solid rgba(243,239,224,.14);padding-top:9px;}
   #exportCard .card-footer .fline1{font-family:var(--font-mono);font-size:.52rem;color:var(--muted);letter-spacing:.04em;}
@@ -289,7 +278,6 @@
     <p class="sub">Descarga la imagen en formato 9:16 o compártela con tus amigos.</p>
     
     <div id="exportCard">
-      <!-- CAPA DE FONDO ESTRUCTURAL PARA HTML2CANVAS -->
       <div class="card-bg">
         <div class="card-turf-stripes"></div>
         <div class="card-pitch-lines">
@@ -327,115 +315,138 @@
 </div>
 
 <script>
-// ---------- DATA ----------
+// ---------- CONFIGURACIÓN DE COLORES DE CAMISETAS POR PAÍS ----------
+const KITS = {
+  'España': { c1: '#c60b1e', c2: '#ffc400', ct: '#ffc400' },
+  'Francia': { c1: '#002654', c2: '#ffffff', ct: '#ffffff' },
+  'Argentina': { c1: '#43a1d5', c2: '#ffffff', ct: '#111111' },
+  'Inglaterra': { c1: '#ffffff', c2: '#002040', ct: '#002040' },
+  'Brasil': { c1: '#ffdc02', c2: '#009b3a', ct: '#009b3a' },
+  'Portugal': { c1: '#e42518', c2: '#006600', ct: '#ffffff' },
+  'Países Bajos': { c1: '#ff7900', c2: '#111111', ct: '#111111' },
+  'Alemania': { c1: '#ffffff', c2: '#111111', ct: '#111111' },
+  'Marruecos': { c1: '#c1272d', c2: '#006233', ct: '#ffffff' },
+  'Colombia': { c1: '#fcd116', c2: '#003893', ct: '#003893' },
+  'Noruega': { c1: '#ba0c2f', c2: '#00205b', ct: '#ffffff' },
+  'Croacia': { c1: '#e41b17', c2: '#ffffff', ct: '#ffffff' },
+  'Suiza': { c1: '#ff0000', c2: '#ffffff', ct: '#ffffff' },
+  'Cabo Verde': { c1: '#003893', c2: '#cf2027', ct: '#ffffff' },
+  'Estados Unidos': { c1: '#ffffff', c2: '#002868', ct: '#002868' },
+  'Argelia': { c1: '#ffffff', c2: '#006233', ct: '#006233' },
+  'Nigeria': { c1: '#008751', c2: '#ffffff', ct: '#ffffff' },
+  'México': { c1: '#006847', c2: '#cf2027', ct: '#ffffff' },
+  'Bélgica': { c1: '#e30613', c2: '#fadd00', ct: '#fadd00' },
+};
+
+// ---------- DATA CON DORSALES REALISTAS ----------
 const POOL = {
   GK: [
-    {id:'unai-simon', name:'Unai Simón', club:'Athletic Club', country:'España', flag:'🇪🇸', honor:'🧤 Guante de Oro'},
-    {id:'kobel', name:'Gregor Kobel', club:'Borussia Dortmund', country:'Suiza', flag:'🇨🇭'},
-    {id:'vozinha', name:'Vozinha', club:'Panetolikos', country:'Cabo Verde', flag:'🇨🇻'},
-    {id:'alisson', name:'Alisson Becker', club:'Liverpool', country:'Brasil', flag:'🇧🇷'},
-    {id:'dibu', name:'Emiliano Martínez', club:'Aston Villa', country:'Argentina', flag:'🇦🇷'},
-    {id:'bounou', name:'Yassine Bounou', club:'Al-Hilal', country:'Marruecos', flag:'🇲🇦'},
-    {id:'pickford', name:'Jordan Pickford', club:'Everton', country:'Inglaterra', flag:'🇬🇧'},
-    {id:'maignan', name:'Mike Maignan', club:'AC Milan', country:'Francia', flag:'🇫🇷'},
+    {id:'unai-simon', name:'Unai Simón', num:23, club:'Athletic Club', country:'España', flag:'🇪🇸', honor:'🧤 Guante de Oro'},
+    {id:'kobel', name:'Gregor Kobel', num:1, club:'Borussia Dortmund', country:'Suiza', flag:'🇨🇭'},
+    {id:'vozinha', name:'Vozinha', num:1, club:'Panetolikos', country:'Cabo Verde', flag:'🇨🇻'},
+    {id:'alisson', name:'Alisson Becker', num:1, club:'Liverpool', country:'Brasil', flag:'🇧🇷'},
+    {id:'dibu', name:'Emiliano Martínez', num:23, club:'Aston Villa', country:'Argentina', flag:'🇦🇷'},
+    {id:'bounou', name:'Yassine Bounou', num:1, club:'Al-Hilal', country:'Marruecos', flag:'🇲🇦'},
+    {id:'pickford', name:'Jordan Pickford', num:1, club:'Everton', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'maignan', name:'Mike Maignan', num:16, club:'AC Milan', country:'Francia', flag:'🇫🇷'},
   ],
   RB: [
-    {id:'porro', name:'Pedro Porro', club:'Tottenham Hotspur', country:'España', flag:'🇪🇸'},
-    {id:'hakimi', name:'Achraf Hakimi', club:'Paris Saint-Germain', country:'Marruecos', flag:'🇲🇦'},
-    {id:'spence', name:'Djed Spence', club:'Tottenham Hotspur', country:'Inglaterra', flag:'🇬🇧'},
-    {id:'munoz', name:'Daniel Muñoz', club:'Crystal Palace', country:'Colombia', flag:'🇨🇴'},
-    {id:'dumfries', name:'Denzel Dumfries', club:'Inter de Milán', country:'Países Bajos', flag:'🇳🇱'},
-    {id:'james', name:'Reece James', club:'Chelsea', country:'Inglaterra', flag:'🇬🇧'},
-    {id:'kounde', name:'Jules Koundé', club:'FC Barcelona', country:'Francia', flag:'🇫🇷'},
+    {id:'porro', name:'Pedro Porro', num:12, club:'Tottenham Hotspur', country:'España', flag:'🇪🇸'},
+    {id:'hakimi', name:'Achraf Hakimi', num:2, club:'Paris Saint-Germain', country:'Marruecos', flag:'🇲🇦'},
+    {id:'spence', name:'Djed Spence', num:12, club:'Tottenham Hotspur', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'munoz', name:'Daniel Muñoz', num:21, club:'Crystal Palace', country:'Colombia', flag:'🇨🇴'},
+    {id:'dumfries', name:'Denzel Dumfries', num:22, club:'Inter de Milán', country:'Países Bajos', flag:'🇳🇱'},
+    {id:'james', name:'Reece James', num:24, club:'Chelsea', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'kounde', name:'Jules Koundé', num:5, club:'FC Barcelona', country:'Francia', flag:'🇫🇷'},
   ],
   CB: [
-    {id:'cubarsi', name:'Pau Cubarsí', club:'FC Barcelona', country:'España', flag:'🇪🇸', honor:'🌟 Mejor Joven'},
-    {id:'laporte', name:'Aymeric Laporte', club:'Al-Nassr', country:'España', flag:'🇪🇸'},
-    {id:'saliba', name:'William Saliba', club:'Arsenal', country:'Francia', flag:'🇫🇷'},
-    {id:'vandijk', name:'Virgil van Dijk', club:'Liverpool', country:'Países Bajos', flag:'🇳🇱'},
-    {id:'romero', name:'Cristian Romero', club:'Tottenham Hotspur', country:'Argentina', flag:'🇦🇷'},
-    {id:'gvardiol', name:'Josko Gvardiol', club:'Manchester City', country:'Croacia', flag:'🇭🇷'},
-    {id:'upamecano', name:'Dayot Upamecano', club:'Bayern Múnich', country:'Francia', flag:'🇫🇷'},
-    {id:'lisandro', name:'Lisandro Martínez', club:'Manchester United', country:'Argentina', flag:'🇦🇷'},
-    {id:'guehi', name:'Marc Guéhi', club:'Crystal Palace', country:'Inglaterra', flag:'🇬🇧'},
-    {id:'davinson', name:'Davinson Sánchez', club:'Galatasaray', country:'Colombia', flag:'🇨🇴'},
+    {id:'cubarsi', name:'Pau Cubarsí', num:22, club:'FC Barcelona', country:'España', flag:'🇪🇸', honor:'🌟 Mejor Joven'},
+    {id:'laporte', name:'Aymeric Laporte', num:14, club:'Al-Nassr', country:'España', flag:'🇪🇸'},
+    {id:'saliba', name:'William Saliba', num:2, club:'Arsenal', country:'Francia', flag:'🇫🇷'},
+    {id:'vandijk', name:'Virgil van Dijk', num:4, club:'Liverpool', country:'Países Bajos', flag:'🇳🇱'},
+    {id:'romero', name:'Cristian Romero', num:13, club:'Tottenham Hotspur', country:'Argentina', flag:'🇦🇷'},
+    {id:'gvardiol', name:'Josko Gvardiol', num:4, club:'Manchester City', country:'Croacia', flag:'🇭🇷'},
+    {id:'upamecano', name:'Dayot Upamecano', num:4, club:'Bayern Múnich', country:'Francia', flag:'🇫🇷'},
+    {id:'lisandro', name:'Lisandro Martínez', num:25, club:'Manchester United', country:'Argentina', flag:'🇦🇷'},
+    {id:'guehi', name:'Marc Guéhi', num:6, club:'Crystal Palace', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'davinson', name:'Davinson Sánchez', num:23, club:'Galatasaray', country:'Colombia', flag:'🇨🇴'},
   ],
   LB: [
-    {id:'cucurella', name:'Marc Cucurella', club:'Chelsea', country:'España', flag:'🇪🇸'},
-    {id:'theo', name:'Theo Hernández', club:'Al-Hilal', country:'Francia', flag:'🇫🇷'},
-    {id:'nunomendes', name:'Nuno Mendes', club:'Paris Saint-Germain', country:'Portugal', flag:'🇵🇹'},
-    {id:'tagliafico', name:'Nicolás Tagliafico', club:'Olympique de Lyon', country:'Argentina', flag:'🇦🇷'},
-    {id:'digne', name:'Lucas Digne', club:'Aston Villa', country:'Francia', flag:'🇫🇷'},
-    {id:'oreilly', name:"Nico O'Reilly", club:'Manchester City', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'cucurella', name:'Marc Cucurella', num:24, club:'Chelsea', country:'España', flag:'🇪🇸'},
+    {id:'theo', name:'Theo Hernández', num:22, club:'Al-Hilal', country:'Francia', flag:'🇫🇷'},
+    {id:'nunomendes', name:'Nuno Mendes', num:19, club:'Paris Saint-Germain', country:'Portugal', flag:'🇵🇹'},
+    {id:'tagliafico', name:'Nicolás Tagliafico', num:3, club:'Olympique de Lyon', country:'Argentina', flag:'🇦🇷'},
+    {id:'digne', name:'Lucas Digne', num:18, club:'Aston Villa', country:'Francia', flag:'🇫🇷'},
+    {id:'oreilly', name:"Nico O'Reilly", num:15, club:'Manchester City', country:'Inglaterra', flag:'🇬🇧'},
   ],
   CM: [
-    {id:'rodri', name:'Rodri', club:'Manchester City', country:'España', flag:'🇪🇸', honor:'🏆 Balón de Oro'},
-    {id:'fabianruiz', name:'Fabián Ruiz', club:'Paris Saint-Germain', country:'España', flag:'🇪🇸'},
-    {id:'odegaard', name:'Martin Ødegaard', club:'Arsenal', country:'Noruega', flag:'🇳🇴'},
-    {id:'enzo', name:'Enzo Fernández', club:'Chelsea', country:'Argentina', flag:'🇦🇷'},
-    {id:'pedri', name:'Pedri', club:'FC Barcelona', country:'España', flag:'🇪🇸'},
-    {id:'declan', name:'Declan Rice', club:'Arsenal', country:'Inglaterra', flag:'🇬🇧'},
-    {id:'kone', name:'Manu Koné', club:'AS Roma', country:'Francia', flag:'🇫🇷'},
-    {id:'paredes', name:'Leandro Paredes', club:'AS Roma', country:'Argentina', flag:'🇦🇷'},
-    {id:'depaul', name:'Rodrigo De Paul', club:'Atlético de Madrid', country:'Argentina', flag:'🇦🇷'},
-    {id:'rabiot', name:'Adrien Rabiot', club:'Olympique de Marsella', country:'Francia', flag:'🇫🇷'},
-    {id:'bellingham', name:'Jude Bellingham', club:'Real Madrid', country:'Inglaterra', flag:'🇬🇧'},
-    {id:'vitinha', name:'Vitinha', club:'Paris Saint-Germain', country:'Portugal', flag:'🇵🇹'},
-    {id:'neves', name:'João Neves', club:'Paris Saint-Germain', country:'Portugal', flag:'🇵🇹'},
-    {id:'tielemans', name:'Youri Tielemans', club:'Aston Villa', country:'Bélgica', flag:'🇧🇪'},
+    {id:'rodri', name:'Rodri', num:16, club:'Manchester City', country:'España', flag:'🇪🇸', honor:'🏆 Balón de Oro'},
+    {id:'fabianruiz', name:'Fabián Ruiz', num:8, club:'Paris Saint-Germain', country:'España', flag:'🇪🇸'},
+    {id:'odegaard', name:'Martin Ødegaard', num:10, club:'Arsenal', country:'Noruega', flag:'🇳🇴'},
+    {id:'enzo', name:'Enzo Fernández', num:24, club:'Chelsea', country:'Argentina', flag:'🇦🇷'},
+    {id:'pedri', name:'Pedri', num:20, club:'FC Barcelona', country:'España', flag:'🇪🇸'},
+    {id:'declan', name:'Declan Rice', num:4, club:'Arsenal', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'kone', name:'Manu Koné', num:13, club:'AS Roma', country:'Francia', flag:'🇫🇷'},
+    {id:'paredes', name:'Leandro Paredes', num:5, club:'AS Roma', country:'Argentina', flag:'🇦🇷'},
+    {id:'depaul', name:'Rodrigo De Paul', num:7, club:'Atlético de Madrid', country:'Argentina', flag:'🇦🇷'},
+    {id:'rabiot', name:'Adrien Rabiot', num:14, club:'Olympique de Marsella', country:'Francia', flag:'🇫🇷'},
+    {id:'bellingham', name:'Jude Bellingham', num:10, club:'Real Madrid', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'vitinha', name:'Vitinha', num:23, club:'Paris Saint-Germain', country:'Portugal', flag:'🇵🇹'},
+    {id:'neves', name:'João Neves', num:15, club:'Paris Saint-Germain', country:'Portugal', flag:'🇵🇹'},
+    {id:'tielemans', name:'Youri Tielemans', num:8, club:'Aston Villa', country:'Bélgica', flag:'🇧🇪'},
   ],
   CAM: [
-    {id:'bellingham', name:'Jude Bellingham', club:'Real Madrid', country:'Inglaterra', flag:'🇬🇧'},
-    {id:'messi', name:'Lionel Messi', club:'Inter Miami', country:'Argentina', flag:'🇦🇷', honor:'⭐ Mejor valorado'},
-    {id:'olise', name:'Michael Olise', club:'Bayern Múnich', country:'Francia', flag:'🇫🇷'},
-    {id:'dembele', name:'Ousmane Dembélé', club:'Paris Saint-Germain', country:'Francia', flag:'🇫🇷'},
-    {id:'daniolmo', name:'Dani Olmo', club:'FC Barcelona', country:'España', flag:'🇪🇸'},
-    {id:'bruno', name:'Bruno Fernandes', club:'Manchester United', country:'Portugal', flag:'🇵🇹'},
+    {id:'bellingham', name:'Jude Bellingham', num:10, club:'Real Madrid', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'messi', name:'Lionel Messi', num:10, club:'Inter Miami', country:'Argentina', flag:'🇦🇷', honor:'⭐ Mejor valorado'},
+    {id:'olise', name:'Michael Olise', num:11, club:'Bayern Múnich', country:'Francia', flag:'🇫🇷'},
+    {id:'dembele', name:'Ousmane Dembélé', num:10, club:'Paris Saint-Germain', country:'Francia', flag:'🇫🇷'},
+    {id:'daniolmo', name:'Dani Olmo', num:10, club:'FC Barcelona', country:'España', flag:'🇪🇸'},
+    {id:'bruno', name:'Bruno Fernandes', num:8, club:'Manchester United', country:'Portugal', flag:'🇵🇹'},
   ],
   LW: [
-    {id:'daniolmo', name:'Dani Olmo', club:'FC Barcelona', country:'España', flag:'🇪🇸'},
-    {id:'nicowilliams', name:'Nico Williams', club:'Athletic Club', country:'España', flag:'🇪🇸'},
-    {id:'vinicius', name:'Vinícius Júnior', club:'Real Madrid', country:'Brasil', flag:'🇧🇷'},
-    {id:'leao', name:'Rafael Leão', club:'AC Milan', country:'Portugal', flag:'🇵🇹'},
-    {id:'gordon', name:'Anthony Gordon', club:'Newcastle United', country:'Inglaterra', flag:'🇬🇧'},
-    {id:'baena', name:'Álex Baena', club:'Atlético de Madrid', country:'España', flag:'🇪🇸'},
-    {id:'doue', name:'Désiré Doué', club:'Paris Saint-Germain', country:'Francia', flag:'🇫🇷'},
-    {id:'barcola', name:'Bradley Barcola', club:'Paris Saint-Germain', country:'Francia', flag:'🇫🇷'},
-    {id:'quinones', name:'Julián Quiñones', club:'Al-Qadsiah', country:'México', flag:'🇲🇽'},
-    {id:'mbappe', name:'Kylian Mbappé', club:'Real Madrid', country:'Francia', flag:'🇫🇷', honor:'⚽ Bota de Oro'},
+    {id:'daniolmo', name:'Dani Olmo', num:10, club:'FC Barcelona', country:'España', flag:'🇪🇸'},
+    {id:'nicowilliams', name:'Nico Williams', num:17, club:'Athletic Club', country:'España', flag:'🇪🇸'},
+    {id:'vinicius', name:'Vinícius Júnior', num:7, club:'Real Madrid', country:'Brasil', flag:'🇧🇷'},
+    {id:'leao', name:'Rafael Leão', num:17, club:'AC Milan', country:'Portugal', flag:'🇵🇹'},
+    {id:'gordon', name:'Anthony Gordon', num:18, club:'Newcastle United', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'baena', name:'Álex Baena', num:15, club:'Atlético de Madrid', country:'España', flag:'🇪🇸'},
+    {id:'doue', name:'Désiré Doué', num:14, club:'Paris Saint-Germain', country:'Francia', flag:'🇫🇷'},
+    {id:'barcola', name:'Bradley Barcola', num:15, club:'Paris Saint-Germain', country:'Francia', flag:'🇫🇷'},
+    {id:'quinones', name:'Julián Quiñones', num:11, club:'Al-Qadsiah', country:'México', flag:'🇲🇽'},
+    {id:'mbappe', name:'Kylian Mbappé', num:10, club:'Real Madrid', country:'Francia', flag:'🇫🇷', honor:'⚽ Bota de Oro'},
   ],
   RW: [
-    {id:'yamal', name:'Lamine Yamal', club:'FC Barcelona', country:'España', flag:'🇪🇸'},
-    {id:'olise', name:'Michael Olise', club:'Bayern Múnich', country:'Francia', flag:'🇫🇷'},
-    {id:'saka', name:'Bukayo Saka', club:'Arsenal', country:'Inglaterra', flag:'🇬🇧'},
-    {id:'dembele', name:'Ousmane Dembélé', club:'Paris Saint-Germain', country:'Francia', flag:'🇫🇷'},
-    {id:'mbappe', name:'Kylian Mbappé', club:'Real Madrid', country:'Francia', flag:'🇫🇷', honor:'⚽ Bota de Oro'},
-    {id:'messi', name:'Lionel Messi', club:'Inter Miami', country:'Argentina', flag:'🇦🇷', honor:'⭐ Mejor valorado'},
+    {id:'yamal', name:'Lamine Yamal', num:19, club:'FC Barcelona', country:'España', flag:'🇪🇸'},
+    {id:'olise', name:'Michael Olise', num:11, club:'Bayern Múnich', country:'Francia', flag:'🇫🇷'},
+    {id:'saka', name:'Bukayo Saka', num:7, club:'Arsenal', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'dembele', name:'Ousmane Dembélé', num:10, club:'Paris Saint-Germain', country:'Francia', flag:'🇫🇷'},
+    {id:'mbappe', name:'Kylian Mbappé', num:10, club:'Real Madrid', country:'Francia', flag:'🇫🇷', honor:'⚽ Bota de Oro'},
+    {id:'messi', name:'Lionel Messi', num:10, club:'Inter Miami', country:'Argentina', flag:'🇦🇷', honor:'⭐ Mejor valorado'},
   ],
   ST: [
-    {id:'mbappe', name:'Kylian Mbappé', club:'Real Madrid', country:'Francia', flag:'🇫🇷', honor:'⚽ Bota de Oro'},
-    {id:'haaland', name:'Erling Haaland', club:'Manchester City', country:'Noruega', flag:'🇳🇴'},
-    {id:'kane', name:'Harry Kane', club:'Bayern Múnich', country:'Inglaterra', flag:'🇬🇧'},
-    {id:'julianalvarez', name:'Julián Álvarez', club:'Atlético de Madrid', country:'Argentina', flag:'🇦🇷'},
-    {id:'lautaro', name:'Lautaro Martínez', club:'Inter de Milán', country:'Argentina', flag:'🇦🇷'},
-    {id:'oyarzabal', name:'Mikel Oyarzabal', club:'Real Sociedad', country:'España', flag:'🇪🇸'},
-    {id:'ferran', name:'Ferrán Torres', club:'FC Barcelona', country:'España', flag:'🇪🇸'},
-    {id:'cristiano', name:'Cristiano Ronaldo', club:'Al-Nassr', country:'Portugal', flag:'🇵🇹'},
+    {id:'mbappe', name:'Kylian Mbappé', num:10, club:'Real Madrid', country:'Francia', flag:'🇫🇷', honor:'⚽ Bota de Oro'},
+    {id:'haaland', name:'Erling Haaland', num:9, club:'Manchester City', country:'Noruega', flag:'🇳🇴'},
+    {id:'kane', name:'Harry Kane', num:9, club:'Bayern Múnich', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'julianalvarez', name:'Julián Álvarez', num:9, club:'Atlético de Madrid', country:'Argentina', flag:'🇦🇷'},
+    {id:'lautaro', name:'Lautaro Martínez', num:22, club:'Inter de Milán', country:'Argentina', flag:'🇦🇷'},
+    {id:'oyarzabal', name:'Mikel Oyarzabal', num:21, club:'Real Sociedad', country:'España', flag:'🇪🇸'},
+    {id:'ferran', name:'Ferrán Torres', num:7, club:'FC Barcelona', country:'España', flag:'🇪🇸'},
+    {id:'cristiano', name:'Cristiano Ronaldo', num:7, club:'Al-Nassr', country:'Portugal', flag:'🇵🇹'},
   ],
 };
 
 const SLOTS = [
   {id:'gk1', pos:'GK', label:'Portero', code:'POR'},
   {id:'rb1', pos:'RB', label:'Lateral derecho', code:'LD'},
-  {id:'cb1', pos:'CB', label:'Central', code:'DFC'},
   {id:'cb2', pos:'CB', label:'Central', code:'DFC'},
+  {id:'cb1', pos:'CB', label:'Central', code:'DFC'},
   {id:'lb1', pos:'LB', label:'Lateral izquierdo', code:'LI'},
-  {id:'cm1', pos:'CM', label:'Mediocentro', code:'MC'},
   {id:'cm2', pos:'CM', label:'Mediocentro', code:'MC'},
+  {id:'cm1', pos:'CM', label:'Mediocentro', code:'MC'},
   {id:'cam1', pos:'CAM', label:'Mediocentro ofensivo', code:'MCO'},
-  {id:'lw1', pos:'LW', label:'Extremo izquierdo', code:'EI'},
   {id:'rw1', pos:'RW', label:'Extremo derecho', code:'ED'},
   {id:'st1', pos:'ST', label:'Delantero centro', code:'DC'},
+  {id:'lw1', pos:'LW', label:'Extremo izquierdo', code:'EI'},
 ];
 
 const ROWS = [
@@ -454,11 +465,6 @@ let activeSlot = null;
 const slotEls = {};    // slotId -> {badge, label}
 
 // ---------- HELPERS ----------
-function initials(name){
-  const t = name.trim().split(/\s+/);
-  if (t.length >= 2) return (t[0][0] + t[1][0]).toUpperCase();
-  return name.slice(0,2).toUpperCase();
-}
 function surname(name){
   const t = name.trim().split(/\s+/);
   return t[t.length - 1];
@@ -468,6 +474,26 @@ function findPlayer(pos, id){
 }
 function usedElsewhere(playerId, excludeSlot){
   return Object.entries(selections).some(([slotId, pid]) => slotId !== excludeSlot && pid === playerId);
+}
+
+// ---------- GENERADOR DE CAMISETAS MINIMALISTAS (SVG) ----------
+function getJerseyHTML(country, num, flag, isEmpty = false) {
+  if (isEmpty) {
+    return `
+      <svg class="jersey-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 14 4 L 7 8 L 3 15 L 8 18 L 11 14 L 11 36 L 29 36 L 29 14 L 32 18 L 37 15 L 33 8 L 26 4 Q 20 8 14 4 Z" fill="rgba(19, 28, 48, 0.75)" stroke="rgba(243, 239, 224, 0.6)" stroke-width="1.8" stroke-dasharray="3,3" stroke-linejoin="round"/>
+      </svg>
+      <span class="jersey-num" style="color:var(--chalk); font-size:1.4rem; margin-top:2px;">+</span>
+    `;
+  }
+  const kit = KITS[country] || { c1: '#333333', c2: '#ffffff', ct: '#ffffff' };
+  return `
+    <svg class="jersey-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 14 4 L 7 8 L 3 15 L 8 18 L 11 14 L 11 36 L 29 36 L 29 14 L 32 18 L 37 15 L 33 8 L 26 4 Q 20 8 14 4 Z" fill="${kit.c1}" stroke="${kit.c2}" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+    <span class="jersey-num" style="color:${kit.ct}">${num}</span>
+    <span class="flag">${flag}</span>
+  `;
 }
 
 // ---------- BUILD MAIN PITCH ----------
@@ -486,8 +512,8 @@ function buildPitch(){
       btn.addEventListener('click', () => openPicker(slotId));
 
       const badge = document.createElement('div');
-      badge.className = 'badge empty';
-      badge.textContent = '+';
+      badge.className = 'badge';
+      badge.innerHTML = getJerseyHTML(null, '+', null, true);
 
       const label = document.createElement('div');
       label.className = 'slot-label';
@@ -508,13 +534,11 @@ function updateSlotVisual(slotId){
   const playerId = selections[slotId];
   if (playerId){
     const player = findPlayer(slot.pos, playerId);
-    badge.className = 'badge';
-    badge.innerHTML = initials(player.name) + '<span class="flag">' + player.flag + '</span>';
+    badge.innerHTML = getJerseyHTML(player.country, player.num, player.flag, false);
     label.className = 'slot-label filled';
-    label.textContent = surname(player.name);
+    label.textContent = surname(player.name) + ' ' + player.num;
   } else {
-    badge.className = 'badge empty';
-    badge.innerHTML = '+';
+    badge.innerHTML = getJerseyHTML(null, '+', null, true);
     label.className = 'slot-label';
     label.textContent = slot.code;
   }
@@ -539,9 +563,9 @@ function openPicker(slotId){
     card.disabled = disabled;
 
     card.innerHTML =
-      '<div class="mini-badge">' + initials(player.name) + '<span class="flag">' + player.flag + '</span></div>' +
+      '<div class="mini-badge">' + getJerseyHTML(player.country, player.num, player.flag, false) + '</div>' +
       '<div class="card-info">' +
-        '<div class="name">' + player.name + '</div>' +
+        '<div class="name">' + player.name + ' <span style="color:var(--gold-2); font-family:var(--font-mono); font-size:0.75rem;">#' + player.num + '</span></div>' +
         '<div class="meta">' + player.club + ' · ' + player.country + '</div>' +
         (player.honor ? '<div class="honor">' + player.honor + '</div>' : '') +
       '</div>' +
@@ -572,7 +596,6 @@ function selectPlayer(pos, playerId){
   updateSlotVisual(activeSlot);
   updateProgress();
 
-  const justFilled = activeSlot;
   setTimeout(() => {
     closePicker();
     const nextEmpty = SLOTS.find(s => !selections[s.id]);
@@ -615,10 +638,10 @@ function renderExportCard(){
       const slotEl = document.createElement('div');
       slotEl.className = 'card-slot';
       slotEl.innerHTML =
-        '<div class="card-badge">' + (player ? initials(player.name) : '?') +
-          (player ? '<span class="flag">' + player.flag + '</span>' : '') +
+        '<div class="card-badge">' +
+          (player ? getJerseyHTML(player.country, player.num, player.flag, false) : getJerseyHTML(null, '+', null, true)) +
         '</div>' +
-        '<div class="card-name">' + (player ? surname(player.name) : slot.code) + '</div>';
+        '<div class="card-name">' + (player ? surname(player.name) + ' ' + player.num : slot.code) + '</div>';
       rowEl.appendChild(slotEl);
     });
     rowsEl.appendChild(rowEl);
@@ -642,7 +665,6 @@ async function getCanvasBlob() {
     alert('No se pudo cargar el generador de imágenes. Revisa tu conexión a internet.');
     return null;
   }
-  // Al tener el fondo en elementos DOM reales (#0b4630), html2canvas conserva el césped al 100%
   const canvas = await html2canvas(document.getElementById('exportCard'), {
     scale: 3, 
     backgroundColor: null,
@@ -693,18 +715,16 @@ async function shareGeneric() {
       text: '¡Aquí está mi 11 ideal para el Mundial 2026! ⚽ #Mundial2026 #Mi11Ideal creado por @adrianmesejo'
     };
     
-    // Si el dispositivo o navegador soporta compartir archivos de forma nativa
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share(shareData);
     } else {
-      // Respaldo para ordenadores/navegadores sin soporte: descarga la imagen
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.download = 'mi-11-ideal-2026.png';
       link.href = url;
       link.click();
       URL.revokeObjectURL(url);
-      alert('Tu navegador no admite compartir directamente. Hemos descargado la imagen para que puedas enviarla donde quieras.');
+      alert('Tu navegador no admits compartir directamente. Hemos descargado la imagen para que puedas enviarla donde quieras.');
     }
   } catch (err) {
     if (err.name !== 'AbortError') {
