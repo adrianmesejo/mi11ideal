@@ -72,7 +72,9 @@
   /* pitch */
   .pitch{
     position:relative;border-radius:var(--radius);padding:20px 10px;overflow:hidden;
-    background:repeating-linear-gradient(0deg, var(--turf-1) 0 42px, var(--turf-2) 42px 84px);
+    background-color: #0b4630;
+    background-image: linear-gradient(0deg, #0b4630 50%, #0f5a3d 50%);
+    background-size: 100% 84px;
     border:1px solid rgba(255,255,255,.08);
     box-shadow:0 20px 50px -20px rgba(0,0,0,.6), inset 0 0 60px rgba(0,0,0,.35);
   }
@@ -151,15 +153,47 @@
   #exportSection h2{font-family:var(--font-display);font-weight:400;font-size:1.7rem;margin:0 0 4px;}
   #exportSection .sub{margin:0 auto 16px;text-align:center;}
 
+  /* TARJETA EXPORTABLE (Con estructura de fondo compatible con html2canvas) */
   #exportCard{
     width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto;border-radius:22px;overflow:hidden;position:relative;
-    background:
-      radial-gradient(120% 70% at 50% 0%, rgba(227,178,60,.16), transparent 55%),
-      repeating-linear-gradient(0deg, var(--turf-1) 0 30px, var(--turf-2) 30px 60px);
+    background-color: #0b4630; /* Color base infalible */
     box-shadow:0 30px 60px -20px rgba(0,0,0,.7);
-    border:1px solid rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.15);
     display:flex;flex-direction:column;justify-content:space-between;padding:22px 14px 16px;
   }
+  
+  /* Capas de césped y líneas internas de la tarjeta */
+  #exportCard .card-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: #0b4630;
+    pointer-events: none;
+  }
+  #exportCard .card-turf-stripes {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(0deg, #0b4630 50%, #0f5a3d 50%);
+    background-size: 100% 60px;
+  }
+  #exportCard .card-turf-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(227,178,60,.25) 0%, rgba(0,0,0,0) 65%);
+  }
+  #exportCard .card-pitch-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.8;
+  }
+  #exportCard .card-pitch-lines .halfway {position:absolute;left:8%;right:8%;top:50%;height:1px;background:var(--line);}
+  #exportCard .card-pitch-lines .circle {position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;transform:translate(-50%,-50%);}
+  #exportCard .card-pitch-lines .box {position:absolute;left:22%;right:22%;height:15%;border:1px solid var(--line);border-top:none;}
+  #exportCard .card-pitch-lines .box.top {top:0;border-top:none;border-bottom-left-radius:2px;}
+  #exportCard .card-pitch-lines .box.bottom {bottom:0;border-bottom:none;border-top:1px solid var(--line);}
+  #exportCard .card-pitch-lines .edge {position:absolute;inset:6px;border:1px solid var(--line);border-radius:10px;}
+
   #exportCard .card-header{position:relative;z-index:1;text-align:center;}
   #exportCard .card-eyebrow{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.14em;color:var(--gold-2);text-transform:uppercase;}
   #exportCard .card-title{font-family:var(--font-display);font-weight:400;font-size:1.55rem;line-height:1;margin:4px 0 2px;}
@@ -253,7 +287,21 @@
   <section id="exportSection" hidden>
     <h2>¡Tu 11 está listo!</h2>
     <p class="sub">Descarga la imagen en formato 9:16 o compártela con tus amigos.</p>
+    
     <div id="exportCard">
+      <!-- CAPA DE FONDO ESTRUCTURAL PARA HTML2CANVAS -->
+      <div class="card-bg">
+        <div class="card-turf-stripes"></div>
+        <div class="card-pitch-lines">
+          <div class="edge"></div>
+          <div class="box top"></div>
+          <div class="box bottom"></div>
+          <div class="halfway"></div>
+          <div class="circle"></div>
+        </div>
+        <div class="card-turf-glow"></div>
+      </div>
+
       <div class="card-header">
         <div class="card-eyebrow">Mundial 2026</div>
         <div class="card-title">MI 11 IDEAL</div>
@@ -266,6 +314,7 @@
         <div class="fline2">hecho a mano, jugador a jugador</div>
       </div>
     </div>
+
     <div class="actions">
       <button class="btn primary" id="downloadBtn" type="button">⬇ Descargar</button>
       <button class="btn secondary" id="shareBtn" type="button">🔗 Compartir</button>
@@ -592,7 +641,12 @@ async function getCanvasBlob() {
     alert('No se pudo cargar el generador de imágenes. Revisa tu conexión a internet.');
     return null;
   }
-  const canvas = await html2canvas(document.getElementById('exportCard'), {scale:3, backgroundColor:null});
+  // Al tener el fondo en elementos DOM reales (#0b4630), html2canvas conserva el césped al 100%
+  const canvas = await html2canvas(document.getElementById('exportCard'), {
+    scale: 3, 
+    backgroundColor: null,
+    useCORS: true
+  });
   return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 }
 
