@@ -41,7 +41,18 @@
   /* header */
   .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
   .eyebrow{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;color:var(--gold-2);text-transform:uppercase;}
-  .author-tag{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;color:var(--sky);text-transform:uppercase;margin-top:4px;font-weight:700;}
+  
+  /* CREADO POR ADRIANMESEJO - WEB */
+  .author-tag{
+    font-family:var(--font-mono);
+    font-size:0.95rem;
+    letter-spacing:.04em;
+    color:var(--sky);
+    text-transform:lowercase;
+    margin-top:4px;
+    font-weight:700;
+  }
+  
   h1{font-family:var(--font-display);font-weight:400;font-size:2.5rem;line-height:.92;letter-spacing:.01em;margin:6px 0 8px;}
   .sub{color:var(--muted);font-size:.92rem;line-height:1.4;margin:0 0 18px;max-width:38ch;}
   .reset{
@@ -152,7 +163,18 @@
   #exportCard .card-header{position:relative;z-index:1;text-align:center;}
   #exportCard .card-eyebrow{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.14em;color:var(--gold-2);text-transform:uppercase;}
   #exportCard .card-title{font-family:var(--font-display);font-weight:400;font-size:1.55rem;line-height:1;margin:4px 0 2px;}
-  #exportCard .card-author{font-family:var(--font-mono);font-size:.55rem;color:var(--sky);letter-spacing:.08em;margin-bottom:2px;}
+  
+  /* CREADO POR ADRIANMESEJO - TARJETA DE EXPORTACIÓN */
+  #exportCard .card-author{
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    color:var(--sky);
+    letter-spacing:.04em;
+    margin-bottom:4px;
+    text-transform:lowercase;
+    font-weight:700;
+  }
+  
   #exportCard .card-formation{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);letter-spacing:.08em;}
   #exportCard .card-rows{position:relative;z-index:1;display:flex;flex-direction:column;gap:11px;flex:1;justify-content:center;}
   #exportCard .card-row{display:flex;justify-content:space-evenly;align-items:flex-start;}
@@ -169,10 +191,13 @@
   #exportCard .card-footer .fline2{font-family:var(--font-mono);font-size:.5rem;color:var(--gold-2);margin-top:2px;letter-spacing:.04em;}
 
   .actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;}
-  .btn{font-family:var(--font-body);font-weight:800;font-size:.85rem;padding:12px 20px;border-radius:100px;border:none;cursor:pointer;}
+  .btn{font-family:var(--font-body);font-weight:800;font-size:.85rem;padding:12px 20px;border-radius:100px;border:none;cursor:pointer;transition:all .15s ease;display:flex;align-items:center;gap:6px;}
   .btn.primary{background:linear-gradient(120deg,var(--gold-2),var(--gold));color:var(--ink);}
   .btn.primary:hover{filter:brightness(1.06);}
   .btn.primary:disabled{opacity:.6;cursor:progress;}
+  .btn.secondary{background:var(--sky);color:var(--ink);}
+  .btn.secondary:hover{filter:brightness(1.1);}
+  .btn.secondary:disabled{opacity:.6;cursor:progress;}
   .btn.ghost{background:transparent;color:var(--chalk);border:1px solid var(--ink-3);}
   .btn.ghost:hover{border-color:var(--muted);}
 
@@ -189,7 +214,7 @@
   <div class="top">
     <div>
       <div class="eyebrow">Mundial 2026 · EE.UU · Canadá · México</div>
-      <div class="author-tag">Creado por @adrianmesejo</div>
+      <div class="author-tag">creado por @adrianmesejo</div>
       <h1>MI 11<br>IDEAL</h1>
       <p class="sub">Elige a tu jugador en cada posición entre las grandes figuras del torneo.</p>
     </div>
@@ -227,12 +252,12 @@
 
   <section id="exportSection" hidden>
     <h2>¡Tu 11 está listo!</h2>
-    <p class="sub">Descarga la imagen en formato 9:16 y compártela.</p>
+    <p class="sub">Descarga la imagen en formato 9:16 o compártela con tus amigos.</p>
     <div id="exportCard">
       <div class="card-header">
         <div class="card-eyebrow">Mundial 2026</div>
         <div class="card-title">MI 11 IDEAL</div>
-        <div class="card-author">CREADO POR @ADRIANMESEJO</div>
+        <div class="card-author">creado por @adrianmesejo</div>
         <div class="card-formation">FORMACIÓN 4-3-3</div>
       </div>
       <div class="card-rows" id="exportRows"></div>
@@ -242,8 +267,9 @@
       </div>
     </div>
     <div class="actions">
-      <button class="btn primary" id="downloadBtn" type="button">Descargar imagen</button>
-      <button class="btn ghost" id="editBtn" type="button">Editar equipo</button>
+      <button class="btn primary" id="downloadBtn" type="button">⬇ Descargar</button>
+      <button class="btn secondary" id="shareBtn" type="button">🔗 Compartir</button>
+      <button class="btn ghost" id="editBtn" type="button">✏ Editar</button>
     </div>
   </section>
 
@@ -348,22 +374,20 @@ const POOL = {
   ],
 };
 
-// ORDEN DE ELECCIÓN AUTOMÁTICO SOLICITADO: PORTERÍA, LD, CENTRALES, LI, MCS, MCO, EI, ED, DC
 const SLOTS = [
   {id:'gk1', pos:'GK', label:'Portero', code:'POR'},
   {id:'rb1', pos:'RB', label:'Lateral derecho', code:'LD'},
-  {id:'cb2', pos:'CB', label:'Central', code:'DFC'},
   {id:'cb1', pos:'CB', label:'Central', code:'DFC'},
+  {id:'cb2', pos:'CB', label:'Central', code:'DFC'},
   {id:'lb1', pos:'LB', label:'Lateral izquierdo', code:'LI'},
-  {id:'cm2', pos:'CM', label:'Mediocentro', code:'MC'},
   {id:'cm1', pos:'CM', label:'Mediocentro', code:'MC'},
+  {id:'cm2', pos:'CM', label:'Mediocentro', code:'MC'},
   {id:'cam1', pos:'CAM', label:'Mediocentro ofensivo', code:'MCO'},
   {id:'lw1', pos:'LW', label:'Extremo izquierdo', code:'EI'},
   {id:'rw1', pos:'RW', label:'Extremo derecho', code:'ED'},
   {id:'st1', pos:'ST', label:'Delantero centro', code:'DC'},
 ];
 
-// Disposición visual en el campo de fútbol (De arriba/ataque a abajo/defensa)
 const ROWS = [
   ['lw1','st1','rw1'],
   ['cam1'],
@@ -562,28 +586,79 @@ function revealExport(){
   section.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
+// ---------- GENERACIÓN DE CANVAS ----------
+async function getCanvasBlob() {
+  if (typeof html2canvas === 'undefined'){
+    alert('No se pudo cargar el generador de imágenes. Revisa tu conexión a internet.');
+    return null;
+  }
+  const canvas = await html2canvas(document.getElementById('exportCard'), {scale:3, backgroundColor:null});
+  return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+}
+
 // ---------- DOWNLOAD ----------
 async function downloadImage(){
   const btn = document.getElementById('downloadBtn');
-  if (typeof html2canvas === 'undefined'){
-    alert('No se pudo cargar el generador de imágenes (revisa tu conexión a internet) e inténtalo de nuevo.');
-    return;
-  }
   btn.disabled = true;
-  const originalText = btn.textContent;
+  const originalText = btn.innerHTML;
   btn.textContent = 'Generando…';
   try{
-    const canvas = await html2canvas(document.getElementById('exportCard'), {scale:3, backgroundColor:null});
+    const blob = await getCanvasBlob();
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.download = 'mi-11-ideal-mundial-2026.png';
-    link.href = canvas.toDataURL('image/png');
+    link.href = url;
     link.click();
+    URL.revokeObjectURL(url);
   } catch(err){
     console.error(err);
-    alert('Hubo un problema generando la imagen. Puedes hacer una captura de pantalla de la tarjeta como alternativa.');
+    alert('Hubo un problema generando la imagen.');
   } finally {
     btn.disabled = false;
-    btn.textContent = originalText;
+    btn.innerHTML = originalText;
+  }
+}
+
+// ---------- COMPARTIR GENÉRICO ----------
+async function shareGeneric() {
+  const btn = document.getElementById('shareBtn');
+  btn.disabled = true;
+  const originalText = btn.innerHTML;
+  btn.textContent = 'Preparando…';
+  
+  try {
+    const blob = await getCanvasBlob();
+    if (!blob) return;
+    
+    const file = new File([blob], 'mi-11-ideal-2026.png', { type: 'image/png' });
+    const shareData = {
+      files: [file],
+      title: 'Mi 11 Ideal · Mundial 2026',
+      text: '¡Aquí está mi 11 ideal para el Mundial 2026! ⚽ #Mundial2026 #Mi11Ideal creado por @adrianmesejo'
+    };
+    
+    // Si el dispositivo o navegador soporta compartir archivos de forma nativa
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share(shareData);
+    } else {
+      // Respaldo para ordenadores/navegadores sin soporte: descarga la imagen
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = 'mi-11-ideal-2026.png';
+      link.href = url;
+      link.click();
+      URL.revokeObjectURL(url);
+      alert('Tu navegador no admite compartir directamente. Hemos descargado la imagen para que puedas enviarla donde quieras.');
+    }
+  } catch (err) {
+    if (err.name !== 'AbortError') {
+      console.error('Error al compartir:', err);
+      alert('No se pudo compartir automáticamente. Descarga la imagen usando el otro botón.');
+    }
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalText;
   }
 }
 
@@ -598,6 +673,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   if (confirm('¿Reiniciar tu 11 ideal y empezar de nuevo?')) clearAll();
 });
 document.getElementById('downloadBtn').addEventListener('click', downloadImage);
+document.getElementById('shareBtn').addEventListener('click', shareGeneric);
 document.getElementById('editBtn').addEventListener('click', () => {
   document.getElementById('pitch').scrollIntoView({behavior:'smooth', block:'start'});
 });
