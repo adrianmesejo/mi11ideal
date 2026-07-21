@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mi 11 Ideal · Mundial 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --ink:#090d1a;
+    --ink-2:#131c30;
+    --ink-3:#1c2740;
+    --turf-1:#0b4630;
+    --turf-2:#0f5a3d;
+    --line: rgba(243,239,224,.16);
+    --chalk:#f3efe0;
+    --muted:#93a0ba;
+    --gold:#e3b23c;
+    --gold-2:#f6d477;
+    --sky:#48c7d8;
+    --radius:18px;
+    --font-display:'Anton', sans-serif;
+    --font-body:'Manrope', sans-serif;
+    --font-mono:'Space Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(600px 400px at 50% -10%, rgba(227,178,60,.14), transparent 60%),
+      var(--ink);
+    color:var(--chalk);
+    font-family:var(--font-body);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:28px 18px 52px;}
+
+  /* header */
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+  .eyebrow{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;color:var(--gold-2);text-transform:uppercase;}
+  .author-tag{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;color:var(--sky);text-transform:uppercase;margin-top:4px;font-weight:700;}
+  h1{font-family:var(--font-display);font-weight:400;font-size:2.5rem;line-height:.92;letter-spacing:.01em;margin:6px 0 8px;}
+  .sub{color:var(--muted);font-size:.92rem;line-height:1.4;margin:0 0 18px;max-width:38ch;}
+  .reset{
+    flex-shrink:0;background:transparent;border:1px solid var(--ink-3);color:var(--muted);
+    font-family:var(--font-mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;
+    padding:7px 10px;border-radius:100px;cursor:pointer;margin-top:4px;
+  }
+  .reset:hover{color:var(--chalk);border-color:var(--muted);}
+
+  /* progress */
+  .progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-family:var(--font-mono);font-size:.7rem;color:var(--muted);letter-spacing:.03em;}
+  .progress-track{flex:1;height:6px;background:var(--ink-3);border-radius:100px;margin-left:12px;overflow:hidden;}
+  .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--sky));border-radius:100px;transition:width .35s ease;}
+
+  .hint{text-align:center;color:var(--muted);font-size:.82rem;margin:0 0 14px;}
+
+  /* pitch */
+  .pitch{
+    position:relative;border-radius:var(--radius);padding:20px 10px;overflow:hidden;
+    background:repeating-linear-gradient(0deg, var(--turf-1) 0 42px, var(--turf-2) 42px 84px);
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.6), inset 0 0 60px rgba(0,0,0,.35);
+  }
+  .pitch-lines{position:absolute;inset:0;pointer-events:none;}
+  .pitch-lines .halfway{position:absolute;left:8%;right:8%;top:50%;height:1px;background:var(--line);}
+  .pitch-lines .circle{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;transform:translate(-50%,-50%);}
+  .pitch-lines .box{position:absolute;left:22%;right:22%;height:15%;border:1px solid var(--line);border-top:none;}
+  .pitch-lines .box.top{top:0;border-top:none;border-bottom-left-radius:2px;}
+  .pitch-lines .box.bottom{bottom:0;border-bottom:none;border-top:1px solid var(--line);}
+  .pitch-lines .edge{position:absolute;inset:6px;border:1px solid var(--line);border-radius:10px;}
+
+  .rows{position:relative;display:flex;flex-direction:column;gap:22px;z-index:1;}
+  .row{display:flex;justify-content:space-evenly;align-items:flex-start;gap:6px;}
+
+  .slot{background:transparent;border:none;color:var(--chalk);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;width:66px;padding:2px;}
+  .slot:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:10px;}
+  .badge{
+    width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    position:relative;font-family:var(--font-display);font-size:1.05rem;color:var(--ink);
+    background:linear-gradient(145deg,var(--gold-2),var(--gold));
+    border:2px solid rgba(255,255,255,.55);
+    box-shadow:0 6px 14px -4px rgba(0,0,0,.55);
+  }
+  .badge.empty{
+    background:rgba(255,255,255,.05);color:var(--chalk);border:2px dashed rgba(243,239,224,.35);
+    font-size:1.3rem;box-shadow:none;
+  }
+  .badge .flag{
+    position:absolute;top:-4px;right:-6px;width:19px;height:19px;border-radius:50%;
+    background:var(--ink-2);border:1px solid rgba(255,255,255,.5);
+    display:flex;align-items:center;justify-content:center;font-size:.66rem;
+  }
+  .slot-label{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.03em;color:var(--muted);text-transform:uppercase;text-align:center;line-height:1.2;}
+  .slot-label.filled{font-family:var(--font-body);font-weight:800;color:var(--chalk);font-size:.66rem;text-transform:none;}
+
+  /* picker panel */
+  .picker{margin-top:16px;background:var(--ink-2);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:16px;}
+  .picker[hidden]{display:none;}
+  .picker.anim{animation:fadeSlideIn .28s ease;}
+  @keyframes fadeSlideIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  .picker-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+  .picker-head h2{font-family:var(--font-display);font-weight:400;font-size:1.3rem;margin:0;letter-spacing:.01em;}
+  .picker-head .pos-code{font-family:var(--font-mono);font-size:.68rem;color:var(--gold-2);letter-spacing:.06em;}
+  .close-btn{
+    width:30px;height:30px;border-radius:50%;border:1px solid var(--ink-3);background:var(--ink-3);
+    color:var(--chalk);cursor:pointer;font-size:.9rem;line-height:1;
+  }
+  .close-btn:hover{background:#26324e;}
+  .picker-list{display:flex;flex-direction:column;gap:8px;}
+  .player-card{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 11px;border-radius:12px;
+    background:var(--ink-3);border:1px solid transparent;cursor:pointer;color:var(--chalk);font-family:var(--font-body);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .player-card:hover{border-color:var(--gold);}
+  .player-card:focus-visible{outline:2px solid var(--sky);outline-offset:2px;}
+  .player-card.selected{border-color:var(--sky);background:rgba(72,199,216,.14);}
+  .player-card.disabled{opacity:.32;cursor:not-allowed;}
+  .mini-badge{
+    width:40px;height:40px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display);font-size:.85rem;color:var(--ink);
+    background:linear-gradient(145deg,var(--gold-2),var(--gold));position:relative;
+  }
+  .mini-badge .flag{position:absolute;top:-3px;right:-5px;width:16px;height:16px;border-radius:50%;background:var(--ink-2);border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:.58rem;}
+  .card-info{flex:1;min-width:0;}
+  .card-info .name{font-weight:800;font-size:.9rem;color:var(--chalk);}
+  .card-info .meta{font-family:var(--font-mono);font-size:.64rem;color:var(--muted);letter-spacing:.02em;text-transform:uppercase;margin-top:2px;}
+  .card-info .honor{display:inline-block;margin-top:5px;font-family:var(--font-mono);font-size:.62rem;color:var(--gold-2);background:rgba(227,178,60,.14);padding:2px 7px;border-radius:6px;}
+  .tag{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);}
+  .pick-check{width:20px;height:20px;border-radius:50%;border:2px solid #3a4863;flex-shrink:0;}
+  .player-card.selected .pick-check{border-color:var(--sky);background:var(--sky);}
+
+  /* export section */
+  #exportSection{margin-top:26px;text-align:center;}
+  #exportSection[hidden]{display:none;}
+  #exportSection h2{font-family:var(--font-display);font-weight:400;font-size:1.7rem;margin:0 0 4px;}
+  #exportSection .sub{margin:0 auto 16px;text-align:center;}
+
+  #exportCard{
+    width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto;border-radius:22px;overflow:hidden;position:relative;
+    background:
+      radial-gradient(120% 70% at 50% 0%, rgba(227,178,60,.16), transparent 55%),
+      repeating-linear-gradient(0deg, var(--turf-1) 0 30px, var(--turf-2) 30px 60px);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.7);
+    border:1px solid rgba(255,255,255,.1);
+    display:flex;flex-direction:column;justify-content:space-between;padding:22px 14px 16px;
+  }
+  #exportCard .card-header{position:relative;z-index:1;text-align:center;}
+  #exportCard .card-eyebrow{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.14em;color:var(--gold-2);text-transform:uppercase;}
+  #exportCard .card-title{font-family:var(--font-display);font-weight:400;font-size:1.55rem;line-height:1;margin:4px 0 2px;}
+  #exportCard .card-author{font-family:var(--font-mono);font-size:.55rem;color:var(--sky);letter-spacing:.08em;margin-bottom:2px;}
+  #exportCard .card-formation{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);letter-spacing:.08em;}
+  #exportCard .card-rows{position:relative;z-index:1;display:flex;flex-direction:column;gap:11px;flex:1;justify-content:center;}
+  #exportCard .card-row{display:flex;justify-content:space-evenly;align-items:flex-start;}
+  #exportCard .card-slot{display:flex;flex-direction:column;align-items:center;gap:3px;width:56px;}
+  #exportCard .card-badge{
+    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display);font-size:.68rem;color:var(--ink);
+    background:linear-gradient(145deg,var(--gold-2),var(--gold));border:1.5px solid rgba(255,255,255,.55);position:relative;
+  }
+  #exportCard .card-badge .flag{position:absolute;top:-3px;right:-4px;width:13px;height:13px;border-radius:50%;background:var(--ink-2);border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:.42rem;}
+  #exportCard .card-name{font-family:var(--font-body);font-weight:800;font-size:.5rem;color:var(--chalk);text-align:center;line-height:1.1;}
+  #exportCard .card-footer{position:relative;z-index:1;text-align:center;border-top:1px solid rgba(243,239,224,.14);padding-top:9px;}
+  #exportCard .card-footer .fline1{font-family:var(--font-mono);font-size:.52rem;color:var(--muted);letter-spacing:.04em;}
+  #exportCard .card-footer .fline2{font-family:var(--font-mono);font-size:.5rem;color:var(--gold-2);margin-top:2px;letter-spacing:.04em;}
+
+  .actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;}
+  .btn{font-family:var(--font-body);font-weight:800;font-size:.85rem;padding:12px 20px;border-radius:100px;border:none;cursor:pointer;}
+  .btn.primary{background:linear-gradient(120deg,var(--gold-2),var(--gold));color:var(--ink);}
+  .btn.primary:hover{filter:brightness(1.06);}
+  .btn.primary:disabled{opacity:.6;cursor:progress;}
+  .btn.ghost{background:transparent;color:var(--chalk);border:1px solid var(--ink-3);}
+  .btn.ghost:hover{border-color:var(--muted);}
+
+  .footnote{margin-top:34px;text-align:center;font-family:var(--font-mono);font-size:.62rem;color:#5b6885;line-height:1.5;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div>
+      <div class="eyebrow">Mundial 2026 · EE.UU · Canadá · México</div>
+      <div class="author-tag">Creado por @adrianmesejo</div>
+      <h1>MI 11<br>IDEAL</h1>
+      <p class="sub">Elige a tu jugador en cada posición entre las grandes figuras del torneo.</p>
+    </div>
+    <button class="reset" id="resetBtn" type="button">↺ Reiniciar</button>
+  </div>
+
+  <div class="progress-row">
+    <span id="progressText">0 / 11 elegidos</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <p class="hint">Toca una posición en el campo para elegir jugador</p>
+
+  <div class="pitch" id="pitch">
+    <div class="pitch-lines">
+      <div class="edge"></div>
+      <div class="box top"></div>
+      <div class="box bottom"></div>
+      <div class="halfway"></div>
+      <div class="circle"></div>
+    </div>
+    <div class="rows" id="rows"></div>
+  </div>
+
+  <section class="picker" id="picker" hidden>
+    <div class="picker-head">
+      <div>
+        <h2 id="pickerTitle">Elige</h2>
+        <div class="pos-code" id="pickerCode"></div>
+      </div>
+      <button class="close-btn" id="closePicker" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="picker-list" id="pickerList"></div>
+  </section>
+
+  <section id="exportSection" hidden>
+    <h2>¡Tu 11 está listo!</h2>
+    <p class="sub">Descarga la imagen en formato 9:16 y compártela.</p>
+    <div id="exportCard">
+      <div class="card-header">
+        <div class="card-eyebrow">Mundial 2026</div>
+        <div class="card-title">MI 11 IDEAL</div>
+        <div class="card-author">CREADO POR @ADRIANMESEJO</div>
+        <div class="card-formation">FORMACIÓN 4-3-3</div>
+      </div>
+      <div class="card-rows" id="exportRows"></div>
+      <div class="card-footer">
+        <div class="fline1" id="exportDate">—</div>
+        <div class="fline2">hecho a mano, jugador a jugador</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="downloadBtn" type="button">Descargar imagen</button>
+      <button class="btn ghost" id="editBtn" type="button">Editar equipo</button>
+    </div>
+  </section>
+
+  <p class="footnote">Fichas ilustrativas (no son fotografías reales). Distinciones — Balón de Oro, Bota de Oro, Guante de Oro y Mejor Joven — según la cobertura del Mundial 2026.</p>
+
+</div>
+
+<script>
+// ---------- DATA ----------
+const POOL = {
+  GK: [
+    {id:'unai-simon', name:'Unai Simón', club:'Athletic Club', country:'España', flag:'🇪🇸', honor:'🧤 Guante de Oro'},
+    {id:'kobel', name:'Gregor Kobel', club:'Borussia Dortmund', country:'Suiza', flag:'🇨🇭'},
+    {id:'vozinha', name:'Vozinha', club:'Panetolikos', country:'Cabo Verde', flag:'🇨🇻'},
+    {id:'alisson', name:'Alisson Becker', club:'Liverpool', country:'Brasil', flag:'🇧🇷'},
+    {id:'dibu', name:'Emiliano Martínez', club:'Aston Villa', country:'Argentina', flag:'🇦🇷'},
+    {id:'bounou', name:'Yassine Bounou', club:'Al-Hilal', country:'Marruecos', flag:'🇲🇦'},
+    {id:'pickford', name:'Jordan Pickford', club:'Everton', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'maignan', name:'Mike Maignan', club:'AC Milan', country:'Francia', flag:'🇫🇷'},
+  ],
+  RB: [
+    {id:'porro', name:'Pedro Porro', club:'Tottenham Hotspur', country:'España', flag:'🇪🇸'},
+    {id:'hakimi', name:'Achraf Hakimi', club:'Paris Saint-Germain', country:'Marruecos', flag:'🇲🇦'},
+    {id:'spence', name:'Djed Spence', club:'Tottenham Hotspur', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'munoz', name:'Daniel Muñoz', club:'Crystal Palace', country:'Colombia', flag:'🇨🇴'},
+    {id:'dumfries', name:'Denzel Dumfries', club:'Inter de Milán', country:'Países Bajos', flag:'🇳🇱'},
+    {id:'james', name:'Reece James', club:'Chelsea', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'kounde', name:'Jules Koundé', club:'FC Barcelona', country:'Francia', flag:'🇫🇷'},
+  ],
+  CB: [
+    {id:'cubarsi', name:'Pau Cubarsí', club:'FC Barcelona', country:'España', flag:'🇪🇸', honor:'🌟 Mejor Joven'},
+    {id:'laporte', name:'Aymeric Laporte', club:'Al-Nassr', country:'España', flag:'🇪🇸'},
+    {id:'saliba', name:'William Saliba', club:'Arsenal', country:'Francia', flag:'🇫🇷'},
+    {id:'vandijk', name:'Virgil van Dijk', club:'Liverpool', country:'Países Bajos', flag:'🇳🇱'},
+    {id:'romero', name:'Cristian Romero', club:'Tottenham Hotspur', country:'Argentina', flag:'🇦🇷'},
+    {id:'gvardiol', name:'Josko Gvardiol', club:'Manchester City', country:'Croacia', flag:'🇭🇷'},
+    {id:'upamecano', name:'Dayot Upamecano', club:'Bayern Múnich', country:'Francia', flag:'🇫🇷'},
+    {id:'lisandro', name:'Lisandro Martínez', club:'Manchester United', country:'Argentina', flag:'🇦🇷'},
+    {id:'guehi', name:'Marc Guéhi', club:'Crystal Palace', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'davinson', name:'Davinson Sánchez', club:'Galatasaray', country:'Colombia', flag:'🇨🇴'},
+  ],
+  LB: [
+    {id:'cucurella', name:'Marc Cucurella', club:'Chelsea', country:'España', flag:'🇪🇸'},
+    {id:'theo', name:'Theo Hernández', club:'Al-Hilal', country:'Francia', flag:'🇫🇷'},
+    {id:'nunomendes', name:'Nuno Mendes', club:'Paris Saint-Germain', country:'Portugal', flag:'🇵🇹'},
+    {id:'tagliafico', name:'Nicolás Tagliafico', club:'Olympique de Lyon', country:'Argentina', flag:'🇦🇷'},
+    {id:'digne', name:'Lucas Digne', club:'Aston Villa', country:'Francia', flag:'🇫🇷'},
+    {id:'oreilly', name:"Nico O'Reilly", club:'Manchester City', country:'Inglaterra', flag:'🇬🇧'},
+  ],
+  CM: [
+    {id:'rodri', name:'Rodri', club:'Manchester City', country:'España', flag:'🇪🇸', honor:'🏆 Balón de Oro'},
+    {id:'fabianruiz', name:'Fabián Ruiz', club:'Paris Saint-Germain', country:'España', flag:'🇪🇸'},
+    {id:'odegaard', name:'Martin Ødegaard', club:'Arsenal', country:'Noruega', flag:'🇳🇴'},
+    {id:'enzo', name:'Enzo Fernández', club:'Chelsea', country:'Argentina', flag:'🇦🇷'},
+    {id:'pedri', name:'Pedri', club:'FC Barcelona', country:'España', flag:'🇪🇸'},
+    {id:'declan', name:'Declan Rice', club:'Arsenal', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'kone', name:'Manu Koné', club:'AS Roma', country:'Francia', flag:'🇫🇷'},
+    {id:'paredes', name:'Leandro Paredes', club:'AS Roma', country:'Argentina', flag:'🇦🇷'},
+    {id:'depaul', name:'Rodrigo De Paul', club:'Atlético de Madrid', country:'Argentina', flag:'🇦🇷'},
+    {id:'rabiot', name:'Adrien Rabiot', club:'Olympique de Marsella', country:'Francia', flag:'🇫🇷'},
+    {id:'bellingham', name:'Jude Bellingham', club:'Real Madrid', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'vitinha', name:'Vitinha', club:'Paris Saint-Germain', country:'Portugal', flag:'🇵🇹'},
+    {id:'neves', name:'João Neves', club:'Paris Saint-Germain', country:'Portugal', flag:'🇵🇹'},
+    {id:'tielemans', name:'Youri Tielemans', club:'Aston Villa', country:'Bélgica', flag:'🇧🇪'},
+  ],
+  CAM: [
+    {id:'bellingham', name:'Jude Bellingham', club:'Real Madrid', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'messi', name:'Lionel Messi', club:'Inter Miami', country:'Argentina', flag:'🇦🇷', honor:'⭐ Mejor valorado'},
+    {id:'olise', name:'Michael Olise', club:'Bayern Múnich', country:'Francia', flag:'🇫🇷'},
+    {id:'dembele', name:'Ousmane Dembélé', club:'Paris Saint-Germain', country:'Francia', flag:'🇫🇷'},
+    {id:'daniolmo', name:'Dani Olmo', club:'FC Barcelona', country:'España', flag:'🇪🇸'},
+    {id:'bruno', name:'Bruno Fernandes', club:'Manchester United', country:'Portugal', flag:'🇵🇹'},
+  ],
+  LW: [
+    {id:'nicowilliams', name:'Nico Williams', club:'Athletic Club', country:'España', flag:'🇪🇸'},
+    {id:'vinicius', name:'Vinícius Júnior', club:'Real Madrid', country:'Brasil', flag:'🇧🇷'},
+    {id:'leao', name:'Rafael Leão', club:'AC Milan', country:'Portugal', flag:'🇵🇹'},
+    {id:'gordon', name:'Anthony Gordon', club:'Newcastle United', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'baena', name:'Álex Baena', club:'Villarreal', country:'España', flag:'🇪🇸'},
+    {id:'doue', name:'Désiré Doué', club:'Paris Saint-Germain', country:'Francia', flag:'🇫🇷'},
+    {id:'barcola', name:'Bradley Barcola', club:'Paris Saint-Germain', country:'Francia', flag:'🇫🇷'},
+    {id:'quinones', name:'Julián Quiñones', club:'Al-Qadsiah', country:'México', flag:'🇲🇽'},
+    {id:'mbappe', name:'Kylian Mbappé', club:'Real Madrid', country:'Francia', flag:'🇫🇷', honor:'⚽ Bota de Oro'},
+  ],
+  RW: [
+    {id:'yamal', name:'Lamine Yamal', club:'FC Barcelona', country:'España', flag:'🇪🇸'},
+    {id:'olise', name:'Michael Olise', club:'Bayern Múnich', country:'Francia', flag:'🇫🇷'},
+    {id:'saka', name:'Bukayo Saka', club:'Arsenal', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'dembele', name:'Ousmane Dembélé', club:'Paris Saint-Germain', country:'Francia', flag:'🇫🇷'},
+    {id:'mbappe', name:'Kylian Mbappé', club:'Real Madrid', country:'Francia', flag:'🇫🇷', honor:'⚽ Bota de Oro'},
+    {id:'messi', name:'Lionel Messi', club:'Inter Miami', country:'Argentina', flag:'🇦🇷', honor:'⭐ Mejor valorado'},
+  ],
+  ST: [
+    {id:'mbappe', name:'Kylian Mbappé', club:'Real Madrid', country:'Francia', flag:'🇫🇷', honor:'⚽ Bota de Oro'},
+    {id:'haaland', name:'Erling Haaland', club:'Manchester City', country:'Noruega', flag:'🇳🇴'},
+    {id:'kane', name:'Harry Kane', club:'Bayern Múnich', country:'Inglaterra', flag:'🇬🇧'},
+    {id:'julianalvarez', name:'Julián Álvarez', club:'Atlético de Madrid', country:'Argentina', flag:'🇦🇷'},
+    {id:'lautaro', name:'Lautaro Martínez', club:'Inter de Milán', country:'Argentina', flag:'🇦🇷'},
+    {id:'oyarzabal', name:'Mikel Oyarzabal', club:'Real Sociedad', country:'España', flag:'🇪🇸'},
+    {id:'ferran', name:'Ferrán Torres', club:'FC Barcelona', country:'España', flag:'🇪🇸'},
+    {id:'cristiano', name:'Cristiano Ronaldo', club:'Al-Nassr', country:'Portugal', flag:'🇵🇹'},
+  ],
+};
+
+// ORDEN DE ELECCIÓN AUTOMÁTICO SOLICITADO: PORTERÍA, LD, CENTRALES, LI, MCS, MCO, EI, ED, DC
+const SLOTS = [
+  {id:'gk1', pos:'GK', label:'Portero', code:'POR'},
+  {id:'rb1', pos:'RB', label:'Lateral derecho', code:'LD'},
+  {id:'cb2', pos:'CB', label:'Central', code:'DFC'},
+  {id:'cb1', pos:'CB', label:'Central', code:'DFC'},
+  {id:'lb1', pos:'LB', label:'Lateral izquierdo', code:'LI'},
+  {id:'cm2', pos:'CM', label:'Mediocentro', code:'MC'},
+  {id:'cm1', pos:'CM', label:'Mediocentro', code:'MC'},
+  {id:'cam1', pos:'CAM', label:'Mediocentro ofensivo', code:'MCO'},
+  {id:'lw1', pos:'LW', label:'Extremo izquierdo', code:'EI'},
+  {id:'rw1', pos:'RW', label:'Extremo derecho', code:'ED'},
+  {id:'st1', pos:'ST', label:'Delantero centro', code:'DC'},
+];
+
+// Disposición visual en el campo de fútbol (De arriba/ataque a abajo/defensa)
+const ROWS = [
+  ['lw1','st1','rw1'],
+  ['cam1'],
+  ['cm1','cm2'],
+  ['lb1','cb1','cb2','rb1'],
+  ['gk1'],
+];
+
+const slotById = Object.fromEntries(SLOTS.map(s => [s.id, s]));
+
+// ---------- STATE ----------
+let selections = {};   // slotId -> playerId
+let activeSlot = null;
+const slotEls = {};    // slotId -> {badge, label}
+
+// ---------- HELPERS ----------
+function initials(name){
+  const t = name.trim().split(/\s+/);
+  if (t.length >= 2) return (t[0][0] + t[1][0]).toUpperCase();
+  return name.slice(0,2).toUpperCase();
+}
+function surname(name){
+  const t = name.trim().split(/\s+/);
+  return t[t.length - 1];
+}
+function findPlayer(pos, id){
+  return POOL[pos].find(p => p.id === id);
+}
+function usedElsewhere(playerId, excludeSlot){
+  return Object.entries(selections).some(([slotId, pid]) => slotId !== excludeSlot && pid === playerId);
+}
+
+// ---------- BUILD MAIN PITCH ----------
+function buildPitch(){
+  const rowsEl = document.getElementById('rows');
+  rowsEl.innerHTML = '';
+  ROWS.forEach(rowIds => {
+    const rowEl = document.createElement('div');
+    rowEl.className = 'row';
+    rowIds.forEach(slotId => {
+      const slot = slotById[slotId];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'slot';
+      btn.setAttribute('aria-label', slot.label);
+      btn.addEventListener('click', () => openPicker(slotId));
+
+      const badge = document.createElement('div');
+      badge.className = 'badge empty';
+      badge.textContent = '+';
+
+      const label = document.createElement('div');
+      label.className = 'slot-label';
+      label.textContent = slot.code;
+
+      btn.appendChild(badge);
+      btn.appendChild(label);
+      rowEl.appendChild(btn);
+      slotEls[slotId] = {badge, label};
+    });
+    rowsEl.appendChild(rowEl);
+  });
+}
+
+function updateSlotVisual(slotId){
+  const slot = slotById[slotId];
+  const {badge, label} = slotEls[slotId];
+  const playerId = selections[slotId];
+  if (playerId){
+    const player = findPlayer(slot.pos, playerId);
+    badge.className = 'badge';
+    badge.innerHTML = initials(player.name) + '<span class="flag">' + player.flag + '</span>';
+    label.className = 'slot-label filled';
+    label.textContent = surname(player.name);
+  } else {
+    badge.className = 'badge empty';
+    badge.innerHTML = '+';
+    label.className = 'slot-label';
+    label.textContent = slot.code;
+  }
+}
+
+// ---------- PICKER ----------
+function openPicker(slotId){
+  activeSlot = slotId;
+  const slot = slotById[slotId];
+  document.getElementById('pickerTitle').textContent = 'Elige tu ' + slot.label.toLowerCase();
+  document.getElementById('pickerCode').textContent = slot.code + ' · ' + POOL[slot.pos].length + ' candidatos';
+
+  const list = document.getElementById('pickerList');
+  list.innerHTML = '';
+  POOL[slot.pos].forEach(player => {
+    const disabled = usedElsewhere(player.id, slotId);
+    const selected = selections[slotId] === player.id;
+
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'player-card' + (selected ? ' selected' : '') + (disabled ? ' disabled' : '');
+    card.disabled = disabled;
+
+    card.innerHTML =
+      '<div class="mini-badge">' + initials(player.name) + '<span class="flag">' + player.flag + '</span></div>' +
+      '<div class="card-info">' +
+        '<div class="name">' + player.name + '</div>' +
+        '<div class="meta">' + player.club + ' · ' + player.country + '</div>' +
+        (player.honor ? '<div class="honor">' + player.honor + '</div>' : '') +
+      '</div>' +
+      '<div class="pick-check"></div>';
+
+    if (!disabled){
+      card.addEventListener('click', () => selectPlayer(slot.pos, player.id));
+    }
+    list.appendChild(card);
+  });
+
+  const panel = document.getElementById('picker');
+  panel.hidden = false;
+  panel.classList.remove('anim');
+  void panel.offsetWidth;
+  panel.classList.add('anim');
+  panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function closePicker(){
+  document.getElementById('picker').hidden = true;
+  activeSlot = null;
+}
+
+function selectPlayer(pos, playerId){
+  if (!activeSlot) return;
+  selections[activeSlot] = playerId;
+  updateSlotVisual(activeSlot);
+  updateProgress();
+
+  const justFilled = activeSlot;
+  setTimeout(() => {
+    closePicker();
+    const nextEmpty = SLOTS.find(s => !selections[s.id]);
+    if (nextEmpty){
+      openPicker(nextEmpty.id);
+    } else {
+      revealExport();
+    }
+  }, 220);
+}
+
+function updateProgress(){
+  const count = Object.keys(selections).length;
+  document.getElementById('progressText').textContent = count + ' / 11 elegidos';
+  document.getElementById('progressFill').style.width = (count / 11 * 100) + '%';
+}
+
+// ---------- RESET ----------
+function clearAll(){
+  selections = {};
+  closePicker();
+  SLOTS.forEach(s => updateSlotVisual(s.id));
+  updateProgress();
+  document.getElementById('exportSection').hidden = true;
+  document.getElementById('pitch').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ---------- EXPORT CARD ----------
+function renderExportCard(){
+  const rowsEl = document.getElementById('exportRows');
+  rowsEl.innerHTML = '';
+  ROWS.forEach(rowIds => {
+    const rowEl = document.createElement('div');
+    rowEl.className = 'card-row';
+    rowIds.forEach(slotId => {
+      const slot = slotById[slotId];
+      const playerId = selections[slotId];
+      const player = playerId ? findPlayer(slot.pos, playerId) : null;
+
+      const slotEl = document.createElement('div');
+      slotEl.className = 'card-slot';
+      slotEl.innerHTML =
+        '<div class="card-badge">' + (player ? initials(player.name) : '?') +
+          (player ? '<span class="flag">' + player.flag + '</span>' : '') +
+        '</div>' +
+        '<div class="card-name">' + (player ? surname(player.name) : slot.code) + '</div>';
+      rowEl.appendChild(slotEl);
+    });
+    rowsEl.appendChild(rowEl);
+  });
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('es-ES', {day:'numeric', month:'long', year:'numeric'});
+  document.getElementById('exportDate').textContent = 'Generado el ' + dateStr;
+}
+
+function revealExport(){
+  renderExportCard();
+  const section = document.getElementById('exportSection');
+  section.hidden = false;
+  section.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ---------- DOWNLOAD ----------
+async function downloadImage(){
+  const btn = document.getElementById('downloadBtn');
+  if (typeof html2canvas === 'undefined'){
+    alert('No se pudo cargar el generador de imágenes (revisa tu conexión a internet) e inténtalo de nuevo.');
+    return;
+  }
+  btn.disabled = true;
+  const originalText = btn.textContent;
+  btn.textContent = 'Generando…';
+  try{
+    const canvas = await html2canvas(document.getElementById('exportCard'), {scale:3, backgroundColor:null});
+    const link = document.createElement('a');
+    link.download = 'mi-11-ideal-mundial-2026.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  } catch(err){
+    console.error(err);
+    alert('Hubo un problema generando la imagen. Puedes hacer una captura de pantalla de la tarjeta como alternativa.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
+}
+
+// ---------- INIT ----------
+buildPitch();
+SLOTS.forEach(s => updateSlotVisual(s.id));
+updateProgress();
+
+document.getElementById('closePicker').addEventListener('click', closePicker);
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (Object.keys(selections).length === 0) return;
+  if (confirm('¿Reiniciar tu 11 ideal y empezar de nuevo?')) clearAll();
+});
+document.getElementById('downloadBtn').addEventListener('click', downloadImage);
+document.getElementById('editBtn').addEventListener('click', () => {
+  document.getElementById('pitch').scrollIntoView({behavior:'smooth', block:'start'});
+});
+</script>
+</body>
+</html>
